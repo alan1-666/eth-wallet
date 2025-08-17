@@ -102,7 +102,7 @@ func (db *balancesDB) QueryHotWalletBalances(amount *big.Int) ([]Balances, error
 
 func (db *balancesDB) UnCollectionList(amount *big.Int) ([]Balances, error) {
 	var balanceList []Balances
-	err := db.gorm.Table("balances").Where("balance >=?", amount.Uint64()).Find(&balanceList).Error
+	err := db.gorm.Table("balances").Where("address_type = ? and balance >=?", 0, amount.Uint64()).Find(&balanceList).Error
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, nil

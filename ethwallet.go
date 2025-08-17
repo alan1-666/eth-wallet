@@ -2,12 +2,13 @@ package eth_wallet
 
 import (
 	"context"
+	"sync/atomic"
+
 	"github.com/ethereum/go-ethereum/log"
 	"github.com/the-web3/eth-wallet/config"
 	"github.com/the-web3/eth-wallet/database"
 	"github.com/the-web3/eth-wallet/wallet"
 	"github.com/the-web3/eth-wallet/wallet/node"
-	"sync/atomic"
 )
 
 type EthWallet struct {
@@ -46,15 +47,15 @@ func NewEthWallet(ctx context.Context, cfg *config.Config, shutdown context.Canc
 }
 
 func (ew *EthWallet) Start(ctx context.Context) error {
-	err := ew.deposit.Start()
-	if err != nil {
-		return err
-	}
-	//err = ew.withdraw.Start()
-	//if err != nil {
-	//	return err
-	//}
-	err = ew.collectionCold.Start()
+	// err := ew.deposit.Start()
+	// if err != nil {
+	// 	return err
+	// }
+	// err := ew.withdraw.Start()
+	// if err != nil {
+	// 	return err
+	// }
+	err := ew.collectionCold.Start()
 	if err != nil {
 		return err
 	}
@@ -62,16 +63,16 @@ func (ew *EthWallet) Start(ctx context.Context) error {
 }
 
 func (ew *EthWallet) Stop(ctx context.Context) error {
-	err := ew.deposit.Close()
-	if err != nil {
-		return err
-	}
-	//err = ew.withdraw.Close()
-	//if err != nil {
-	//	return err
-	//}
+	// err := ew.deposit.Close()
+	// if err != nil {
+	// 	return err
+	// }
+	// err := ew.withdraw.Close()
+	// if err != nil {
+	// 	return err
+	// }
 
-	err = ew.collectionCold.Close()
+	err := ew.collectionCold.Close()
 	if err != nil {
 		return err
 	}

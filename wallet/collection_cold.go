@@ -206,6 +206,7 @@ func (cc *CollectionCold) Collection() error {
 		log.Error("query uncollection fail", "err", err)
 		return err
 	}
+	log.Info("unCollectionList", "unCollectionList", unCollectionList)
 
 	hotWalletInfo, err := cc.db.Addresses.QueryHotWalletInfo()
 	if err != nil {
